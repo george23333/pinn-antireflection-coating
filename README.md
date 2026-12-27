@@ -33,17 +33,31 @@ first with the command from <https://pytorch.org/get-started/locally/>.
 
 ## Reproducing the results
 
-Fill in the last column with the figure and table numbers used in the thesis.
-
 | Command | Output | Thesis figure/table |
 | --- | --- | --- |
-| `python physics_plot.py` | On screen | |
-| `python full_domain.py` | On screen | |
-| `python hybrid_baseline.py` | On screen | |
-| `python hybrid_optimization.py` | On screen | |
-| `python inverse.py` | On screen | |
-| `python run_hybrid_ablation.py` | `ablation_results/` | |
-| `python run_frequency_sweep.py` | `frequency_sweep_results/` | |
+| `python physics_plot.py` | On screen | Fig. 4; Tables 3.1, 3.2 |
+| `python hybrid_baseline.py` | On screen | Figs. 5, 6; Tables 3.4, 3.8 (baseline hybrid) |
+| `python hybrid_optimization.py` | On screen | Figs. 7, 8; Tables 3.4, 3.8 (optimized hybrid) |
+| `python full_domain.py` | On screen | Fig. 9 (a), (b), (e); Tables 3.7, 3.8 (full-domain) |
+| `python inverse.py` | On screen | Fig. 14; Table 3.10 |
+| `python run_hybrid_ablation.py` | `ablation_results/hybrid_ablation_summary.csv` | Table 3.5 |
+| `python run_frequency_sweep.py` | `frequency_sweep_results/frequency_sweep_scattering.png` | Fig. 10 |
+| | `frequency_sweep_results/frequency_sweep_errors.png` | Fig. 11 |
+| | `frequency_sweep_results/field_comparison_135.0GHz.png` | Fig. 12 |
+| | `frequency_sweep_results/field_comparison_165.0GHz.png` | Fig. 13 |
+
+Figs. 1 to 3 are illustrations. Tables 3.3, 3.6 and 3.9 list settings from the
+`PINNConfig` and `InversePINNConfig` classes.
+
+Some figures need a manual step:
+
+- Figs. 6 and 8 are enlarged views of the field-magnitude plots near the two
+  interfaces, made by zooming in the plot window.
+- Fig. 9 (c) and (d), the real and imaginary parts of the full-domain field,
+  are not plotted by the current code.
+
+The frequency sweep trains its own models, so its 150 GHz results differ from
+those in Tables 3.4, 3.7 and 3.8.
 
 These commands load the trained models in `checkpoints/` and do not retrain.
 Add `--force-retrain` to the two `run_` scripts to train from scratch, which
