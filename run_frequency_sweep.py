@@ -247,6 +247,8 @@ def plot_scattering(
         axes[0].plot(ratios, reflectance, "o--", label=MODEL_LABELS[model_name])
         axes[1].plot(ratios, transmittance, "o--", label=MODEL_LABELS[model_name])
 
+    axes[0].set_title("(a)")
+    axes[1].set_title("(b)")
     axes[0].set_ylabel("Reflectance $R$")
     axes[1].set_ylabel("Transmittance $T$")
     for axis in axes:
@@ -282,7 +284,8 @@ def plot_errors(path: Path, rows: list[dict[str, Any]]) -> None:
                 s=22,
             )
 
-    for axis, (_, ylabel) in zip(axes, metrics):
+    for panel_label, axis, (_, ylabel) in zip(("a", "b", "c"), axes, metrics):
+        axis.set_title(f"({panel_label})")
         axis.set_yscale("log")
         axis.set_xlabel(r"Operating frequency $f/f_0$")
         axis.set_ylabel(ylabel)
