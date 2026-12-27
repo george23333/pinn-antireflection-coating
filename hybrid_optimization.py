@@ -10,6 +10,7 @@ import torch.autograd as autograd
 import torch.nn as nn
 
 from pydoe import lhs
+from checkpoint_metadata import check_checkpoint, save_checkpoint
 from physics import relative_l2_error
 
 # ---------------------------------------------------------------------
@@ -31,6 +32,11 @@ C0 = 299_792_458.0
 # ---------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------
+
+# The hybrid network is trained only inside the coating, so the outer domain
+# size changes the plots and error grid but not the trained model.
+PLOT_ONLY_SETTINGS = ("left_wavelengths", "right_wavelengths")
+
 
 @dataclass
 class PINNConfig:
@@ -546,6 +552,7 @@ def run_forward_pinn(cfg: PINNConfig) -> dict[str, Any]:
     checkpoint_path = Path(__file__).resolve().parent / cfg.checkpoint_path
     load_checkpoint = checkpoint_path.exists() and not cfg.force_retrain
     if load_checkpoint:
+        train_time = check_checkpoint(checkpoint_path, cfg, ignore=PLOT_ONLY_SETTINGS)
         try:
             checkpoint = torch.load(
                 checkpoint_path, map_location=device, weights_only=True
@@ -556,7 +563,6 @@ def run_forward_pinn(cfg: PINNConfig) -> dict[str, Any]:
         scat.load_state_dict(checkpoint["scattering_state_dict"])
         loss_hist = checkpoint.get("loss_history", loss_hist)
         weight_hist = checkpoint.get("weight_history", weight_hist)
-        train_time = float(checkpoint.get("training_time_s", 0.0))
         print(f"Loaded trained hybrid model: {checkpoint_path}")
 
     weight_adapter = DynamicLossWeights(cfg) if cfg.dynamic_loss_weights else None
@@ -656,8 +662,8 @@ def run_forward_pinn(cfg: PINNConfig) -> dict[str, Any]:
 
     if not load_checkpoint:
         train_time = time.time() - start_time
-        checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
-        torch.save(
+        save_checkpoint(
+            checkpoint_path,
             {
                 "model_state_dict": model.state_dict(),
                 "scattering_state_dict": scat.state_dict(),
@@ -665,7 +671,9 @@ def run_forward_pinn(cfg: PINNConfig) -> dict[str, Any]:
                 "weight_history": weight_hist,
                 "training_time_s": train_time,
             },
-            checkpoint_path,
+            cfg,
+            train_time,
+            ignore=PLOT_ONLY_SETTINGS,
         )
         print(f"Training time: {train_time:.2f} seconds")
         print(f"Saved trained hybrid model: {checkpoint_path}")

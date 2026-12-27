@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "f0": 150000000000.0,
+    "eps_r1": 1.0,
+    "eps_r3": 11.7,
+    "mu_r": 1.0,
+    "Ei": 1.0,
+    "layers": [
+      1,
+      50,
+      50,
+      50,
+      50,
+      2
+    ],
+    "epochs": 5000,
+    "lr": 0.001,
+    "n_collocation_coating": 500,
+    "w_pde": 1.0,
+    "w_if": 50.0,
+    "w_energy": 2.0
+  },
+  "torch_seed": 1234,
+  "training_time_s": null,
+  "saved_at": null,
+  "git_commit": null,
+  "uncommitted_code_changes": null,
+  "note": "Settings reconstructed later from the code committed with this checkpoint (4c7806d); the exact code version used for training was not recorded."
+}

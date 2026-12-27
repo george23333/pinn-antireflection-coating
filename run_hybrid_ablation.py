@@ -103,6 +103,11 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path(__file__).resolve().parent / "ablation_results",
     )
+    parser.add_argument(
+        "--force-retrain",
+        action="store_true",
+        help="Retrain and overwrite the saved ablation checkpoints.",
+    )
     return parser.parse_args()
 
 
@@ -209,7 +214,7 @@ def main() -> None:
                     "use_lbfgs": configuration.use_lbfgs,
                     "lbfgs_max_iter": args.lbfgs_max_iter,
                     "print_every": max(args.epochs, 1),
-                    "force_retrain": False,
+                    "force_retrain": args.force_retrain,
                     "checkpoint_path": f"checkpoints/ablation/{checkpoint_name}",
                 }
             )

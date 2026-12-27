@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "f0": 150000000000.0,
+    "operating_frequency": 165000000000.0,
+    "eps_r1": 1.0,
+    "eps_r3": 11.7,
+    "mu_r": 1.0,
+    "Ei": 1.0,
+    "left_wavelengths": 1.0,
+    "right_wavelengths": 1.0,
+    "layers": [
+      1,
+      50,
+      50,
+      50,
+      50,
+      2
+    ],
+    "epochs": 10000,
+    "lr": 0.002,
+    "n_collocation": 1200,
+    "resample_every": 10,
+    "seed": 1234,
+    "w_pde": 1.5,
+    "w_bc": 20.0,
+    "w_energy": 5.5,
+    "w_extract": 1.0,
+    "use_lbfgs": true,
+    "lbfgs_lr": 1.0,
+    "lbfgs_max_iter": 300,
+    "lbfgs_history_size": 100,
+    "lbfgs_line_search_fn": "strong_wolfe"
+  },
+  "torch_seed": 1234,
+  "training_time_s": 735.6175422668457,
+  "saved_at": null,
+  "git_commit": null,
+  "uncommitted_code_changes": null,
+  "note": "Settings reconstructed later from the code committed with this checkpoint (e1ddb94); the exact code version used for training was not recorded."
+}

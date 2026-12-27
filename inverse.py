@@ -9,6 +9,7 @@ import torch
 import torch.autograd as autograd
 import torch.nn as nn
 
+from checkpoint_metadata import check_checkpoint, save_checkpoint
 from physics import analytic_field, compute_optimal_layer, solve_single_layer_analytic
 
 
@@ -402,6 +403,7 @@ def run_inverse_pinn(cfg: InversePINNConfig) -> dict[str, Any]:
     checkpoint_path = Path(__file__).resolve().parent / cfg.checkpoint_path
     load_checkpoint = checkpoint_path.exists() and not cfg.force_retrain
     if load_checkpoint:
+        check_checkpoint(checkpoint_path, cfg)
         try:
             checkpoint = torch.load(
                 checkpoint_path, map_location=device, weights_only=True
@@ -479,14 +481,15 @@ def run_inverse_pinn(cfg: InversePINNConfig) -> dict[str, Any]:
 
     train_time = time.time() - start
     if not load_checkpoint:
-        checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
-        torch.save(
+        save_checkpoint(
+            checkpoint_path,
             {
                 "model_state_dict": model.state_dict(),
                 "params_state_dict": params.state_dict(),
                 "loss_history": loss_history,
             },
-            checkpoint_path,
+            cfg,
+            train_time,
         )
         print(f"Saved trained inverse model: {checkpoint_path}")
 
